@@ -155,9 +155,9 @@ cc_library_static {
         "librecovery_ui",
     ],
 
-//    static_libs: [
-//        "librkfactory_test",
-//    ],
+    static_libs: [
+        "librkfactory_test",
+    ],
 }
 
 prebuilt_etc {
@@ -198,8 +198,8 @@ cc_binary {
         "libmtdutils",
         "librkutility",
         "librkupdate",
- //       "librkwifi-ctrl-static",
- //       "librkfactory_test",
+        "librkwifi-ctrl-static",
+        "librkfactory_test",
     ],
 
     required: [
