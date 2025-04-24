@@ -29,3 +29,7 @@ bool WipeCache(RecoveryUI* ui, const std::function<bool()>& confirm,
 
 // Returns true on success.
 bool WipeData(Device* device, bool keep_memtag_mode = false, std::string_view new_fstype = "");
+
+void SureMetadataMount();
+void WipeFrp();
+int ResizeData(Device* device);
