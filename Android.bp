@@ -133,6 +133,9 @@ cc_defaults {
         "liblz4",
         "libzstd",
         "update_metadata-protos",
+        "libmtdutils",
+        "librkutility",
+        "librkupdate",
     ],
 }
 
@@ -151,6 +154,10 @@ cc_library_static {
     shared_libs: [
         "librecovery_ui",
     ],
+
+//    static_libs: [
+//        "librkfactory_test",
+//    ],
 }
 
 prebuilt_etc {
@@ -164,6 +171,10 @@ prebuilt_etc {
 cc_binary {
     name: "recovery",
     recovery: true,
+
+    cppflags: [
+        "-DLogToSerial",
+    ],
 
     defaults: [
         "libinstall_defaults",
@@ -184,6 +195,11 @@ cc_binary {
     static_libs: [
         "librecovery",
         "librecovery_ui_default",
+        "libmtdutils",
+        "librkutility",
+        "librkupdate",
+ //       "librkwifi-ctrl-static",
+ //       "librkfactory_test",
     ],
 
     required: [
@@ -267,6 +283,7 @@ phony {
         "mkfs.erofs.recovery",
         "dump.erofs.recovery",
         "fsck.erofs.recovery",
+        "tune2fs.recovery",
         // On A/B devices recovery-persist reads the recovery related file from the persist storage and
         // copies them into /data/misc/recovery. Then, for both A/B and non-A/B devices, recovery-persist
         // parses the last_install file and reports the embedded update metrics. Also, the last_install file
